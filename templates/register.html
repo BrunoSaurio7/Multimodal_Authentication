@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Create account</h1>
+<p class="subtitle">Register your authentication factors.</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token }}">
+
+    <label>Username</label>
+    <input type="text" name="username"
+           minlength="3" maxlength="32" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           autocomplete="new-password" required>
+
+    <p class="hint">
+        Minimum 8 characters, including uppercase,
+        lowercase, number and special character.
+    </p>
+
+    <label>Confirm password</label>
+    <input type="password" name="confirmation"
+           autocomplete="new-password" required>
+
+    <label>Face images</label>
+
+    <div class="upload">
+
+        <p>Upload exactly five different photographs of your face.</p>
+
+        <input type="file" name="faces"
+               accept=".jpg,.jpeg,.png" multiple required>
+
+        <p class="hint">
+            Use cropped, frontal face images.
+            Maximum 5 MB per image.
+        </p>
+
+    </div>
+
+    <button type="submit">Create account</button>
+
+</form>
+
+<p class="bottom-text">
+    Already registered?
+    <a href="{{ url_for('login') }}">Sign in</a>
+</p>
+
+{% endblock %}

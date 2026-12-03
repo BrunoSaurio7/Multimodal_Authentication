@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Portal</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h2>Identity Portal</h2>
+        <span>Multimodal Authentication</span>
+    </header>
+
+    <main>
+        <div class="card">
+
+            {% for message in get_flashed_messages() %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+    </main>
+
+    <footer>
+        Digital Identity and Biometrics | CE717
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Account dashboard</h1>
+<p class="subtitle">Welcome, {{ username }}.</p>
+
+<div class="success">
+    Authentication successful. Access granted.
+</div>
+
+<div class="factors">
+
+    <div class="factor">
+        <h3>Password factor</h3>
+        <p>Verified</p>
+    </div>
+
+    <div class="factor">
+        <h3>Biometric factor</h3>
+        <p>Verified</p>
+    </div>
+
+</div>
+
+<p class="subtitle">
+    Both authentication factors have been verified.
+</p>
+
+<p>
+    <a href="{{ url_for('change_password_page') }}">
+        Change password
+    </a>
+</p>
+
+<form method="POST" action="{{ url_for('logout') }}">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token }}">
+
+    <button type="submit">Log out</button>
+
+</form>
+
+{% endblock %}

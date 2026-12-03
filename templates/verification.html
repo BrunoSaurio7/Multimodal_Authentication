@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Face verification</h1>
+<p class="subtitle">Verify your biometric identity.</p>
+
+<div class="steps">
+    <span class="completed">1. Password</span>
+    <span class="active">2. Face verification</span>
+</div>
+
+<div class="success">
+    Password verified successfully.
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token }}">
+
+    <div class="upload">
+        <h3>Upload face image</h3>
+        <p>Supported formats: JPG and PNG</p>
+
+        <input type="file" name="face"
+               accept=".jpg,.jpeg,.png" required>
+    </div>
+
+    <button type="submit">Verify identity</button>
+
+</form>
+
+<p class="bottom-text">
+    <a href="{{ url_for('login') }}">Return to login</a>
+</p>
+
+{% endblock %}

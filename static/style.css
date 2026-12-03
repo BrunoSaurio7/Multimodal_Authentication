@@ -1,0 +1,145 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    margin: 0;
+    color: #333333;
+}
+
+header {
+    background-color: #333333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+header h2 {
+    margin: 5px;
+}
+
+header span {
+    font-size: 14px;
+}
+
+.card {
+    background-color: white;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    border: 1px solid #cccccc;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #666666;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaaaaa;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #336699;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #264d73;
+}
+
+a {
+    color: #336699;
+}
+
+.bottom-text {
+    text-align: center;
+    font-size: 14px;
+}
+
+.steps {
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.steps span {
+    margin-right: 10px;
+    color: #777777;
+}
+
+.steps .active {
+    font-weight: bold;
+    color: #336699;
+}
+
+.steps .completed {
+    color: green;
+}
+
+.hint {
+    font-size: 12px;
+    color: #666666;
+}
+
+.message {
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.success {
+    color: green;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.upload {
+    border: 1px solid #cccccc;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.upload p {
+    font-size: 13px;
+}
+
+.factor {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.factor h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.factor p {
+    color: green;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #666666;
+    padding: 15px;
+}

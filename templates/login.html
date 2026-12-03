@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Welcome back</h1>
+<p class="subtitle">Sign in to access your account.</p>
+
+<div class="steps">
+    <span class="active">1. Password</span>
+    <span>2. Face verification</span>
+</div>
+
+<form method="POST">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token }}">
+
+    <label>Username</label>
+    <input type="text" name="username"
+           placeholder="Enter your username"
+           autocomplete="username" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           placeholder="Enter your password"
+           autocomplete="current-password" required>
+
+    <button type="submit">Continue</button>
+
+</form>
+
+<p class="bottom-text">
+    Don't have an account?
+    <a href="{{ url_for('register') }}">Register</a>
+</p>
+
+{% endblock %}
