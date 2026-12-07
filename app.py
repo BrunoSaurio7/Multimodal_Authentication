@@ -9,7 +9,7 @@ from database import update_password
 import cv2
 from preprocessing import detect_face
 from authentication import (log_event, authenticate_multimodal)
-
+from secret_sharing import verify_shared_secret
 from flask import (
     Flask, render_template, request,
     redirect, url_for, session, flash, abort
@@ -238,6 +238,19 @@ def verification():
         accepted = authenticate_multimodal(
             password_valid, face_valid
         )
+
+        if accepted:
+            accepted = verify_shared_secret(
+                password_valid, face_valid
+            )
+
+            log_event(username, "SECRET_SHARING", accepted)
+
+            if not accepted:
+                session.clear()
+                log_event(username, "LOGIN", False)
+                flash("Secret reconstruction failed. Access denied.")
+                return redirect(url_for("login"))
 
         session.clear()
 
