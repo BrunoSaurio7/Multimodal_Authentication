@@ -173,7 +173,7 @@ def prepare_model():
     print("Validation FAR:", far)
     print("Validation FRR:", frr)
     print("Balanced accuracy:", 1 - (far + frr) / 2)
-    print("Face model saved successfully.")
+    print("Face model saved successfully")
 
 def load_model():
     raw = (MODEL_DIR / "face_model.npz").read_bytes()

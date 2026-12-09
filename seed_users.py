@@ -51,7 +51,7 @@ def main():
         "\n".join(lines), encoding="utf-8"
     )
 
-    print("\nDemo users prepared successfully.")
+    print("\nDemo users prepared successfully")
 
 if __name__ == "__main__":
     main()

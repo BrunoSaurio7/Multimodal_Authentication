@@ -50,13 +50,13 @@ def setup_secret(directory=DATA_DIR):
 
     if any(present):
         if all(present) and verify_shared_secret(True, True, directory):
-            print("Secret sharing already configured and verified.")
+            print("Secret sharing already configured and verified")
             return
 
         raise ValueError(
-            "Incomplete or invalid secret sharing configuration. "
+            "Incomplete or invalid secret sharing configuration\n"
             "Move the existing share and hash files to a private backup "
-            "directory and run setup again."
+            "directory and run setup again"
         )
 
     secret = secrets.randbelow(PRIME - 1) + 1
@@ -65,7 +65,7 @@ def setup_secret(directory=DATA_DIR):
     face_file.write_text(str(share2), encoding="utf-8")
     hash_file.write_text(hash_secret(secret), encoding="utf-8")
 
-    print("Secret sharing configured successfully.")
+    print("Secret sharing configured successfully")
 
 if __name__ == "__main__":
     try:
