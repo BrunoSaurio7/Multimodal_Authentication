@@ -1,8 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-
 from preprocessing import DATA_DIR, load_samples
-
 
 def show_samples():
     images, labels = load_samples("enrolment")
@@ -31,7 +29,6 @@ def show_samples():
     fig.savefig(DATA_DIR / "face_examples.png", dpi=150)
 
     plt.show()
-
 
 if __name__ == "__main__":
     show_samples()

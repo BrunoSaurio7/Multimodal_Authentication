@@ -5,7 +5,6 @@ import json
 
 DB_PATH = Path(__file__).resolve().parent / "data" / "users.db"
 
-
 def init_db():
     DB_PATH.parent.mkdir(exist_ok=True)
 
@@ -20,7 +19,6 @@ def init_db():
         """)
 
         conn.commit()
-
 
 def register_user(username, password_hash, template, model_id):
     template = json.dumps(
@@ -42,7 +40,6 @@ def register_user(username, password_hash, template, model_id):
         except sqlite3.IntegrityError:
             return False
 
-
 def get_user(username):
     with closing(sqlite3.connect(DB_PATH)) as conn:
         conn.row_factory = sqlite3.Row
@@ -63,7 +60,6 @@ def get_user(username):
 
         return user
 
-
 def update_password(username, password_hash):
     with closing(sqlite3.connect(DB_PATH)) as conn:
         cursor = conn.execute("""
@@ -76,12 +72,10 @@ def update_password(username, password_hash):
 
         return cursor.rowcount == 1
 
-
 def delete_all_users():
     with closing(sqlite3.connect(DB_PATH)) as conn:
         conn.execute("DELETE FROM users")
         conn.commit()
-
 
 if __name__ == "__main__":
     init_db()

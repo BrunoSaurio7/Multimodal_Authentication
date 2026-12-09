@@ -1,9 +1,7 @@
 from io import BytesIO
 from PIL import Image
-
 from authentication import authenticate_multimodal
 from preprocessing import detect_face
-
 
 def main():
     cases = [
@@ -45,7 +43,6 @@ def main():
 
     else:
         raise AssertionError("Invalid image accepted")
-
 
 if __name__ == "__main__":
     main()

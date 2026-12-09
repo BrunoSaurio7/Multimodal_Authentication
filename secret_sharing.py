@@ -1,25 +1,17 @@
-from pathlib import Path
-import secrets
 import hashlib
 import hmac
+import secrets
+from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
-
 PRIME = 2**127 - 1
-
 
 def hash_secret(secret):
     return hashlib.sha256(str(secret).encode()).hexdigest()
 
-
 def split_secret(secret):
-    a = secrets.randbelow(PRIME)
-
-    share1 = (secret + a) % PRIME
-    share2 = (secret + 2 * a) % PRIME
-
-    return share1, share2
-
+    slope = secrets.randbelow(PRIME)
+    return (secret + slope) % PRIME, (secret + 2 * slope) % PRIME
 
 def reconstruct_secret(share1, share2):
     if share1 is None or share2 is None:
@@ -30,63 +22,53 @@ def reconstruct_secret(share1, share2):
 
     return (2 * share1 - share2) % PRIME
 
-
-def setup_secret(directory=DATA_DIR):
-    directory.mkdir(parents=True, exist_ok=True)
-
-    files = [
+def secret_files(directory):
+    return (
         directory / "password_share.txt",
         directory / "face_share.txt",
-        directory / "secret_hash.txt"
-    ]
+        directory / "secret_hash.txt",
+    )
 
-    if all(file.exists() for file in files):
-        print("Secret sharing already configured.")
-        return
-
-    if any(file.exists() for file in files):
-        raise ValueError("Incomplete secret sharing configuration")
-
-    secret = secrets.randbelow(PRIME - 1) + 1
-
-    share1, share2 = split_secret(secret)
-
-    files[0].write_text(str(share1))
-    files[1].write_text(str(share2))
-    files[2].write_text(hash_secret(secret))
-
-    print("Secret sharing configured successfully.")
-
-
-def verify_shared_secret(password_valid, face_valid,
-                         directory=DATA_DIR):
-
+def verify_shared_secret(password_valid, face_valid, directory=DATA_DIR):
     if not password_valid or not face_valid:
         return False
 
+    password_file, face_file, hash_file = secret_files(directory)
     try:
-        share1 = int(
-            (directory / "password_share.txt").read_text()
-        )
-
-        share2 = int(
-            (directory / "face_share.txt").read_text()
-        )
-
-        expected = (
-            directory / "secret_hash.txt"
-        ).read_bytes().strip()
-
+        share1 = int(password_file.read_text(encoding="utf-8"))
+        share2 = int(face_file.read_text(encoding="utf-8"))
+        expected = hash_file.read_bytes().strip()
         secret = reconstruct_secret(share1, share2)
-
-        return hmac.compare_digest(
-            hash_secret(secret).encode(),
-            expected
-        )
-
+        return hmac.compare_digest(hash_secret(secret).encode(), expected)
     except (OSError, ValueError):
         return False
 
+def setup_secret(directory=DATA_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
+    password_file, face_file, hash_file = secret_files(directory)
+    present = [file.exists() for file in (password_file, face_file, hash_file)]
+
+    if any(present):
+        if all(present) and verify_shared_secret(True, True, directory):
+            print("Secret sharing already configured and verified.")
+            return
+
+        raise ValueError(
+            "Incomplete or invalid secret sharing configuration. "
+            "Move the existing share and hash files to a private backup "
+            "directory and run setup again."
+        )
+
+    secret = secrets.randbelow(PRIME - 1) + 1
+    share1, share2 = split_secret(secret)
+    password_file.write_text(str(share1), encoding="utf-8")
+    face_file.write_text(str(share2), encoding="utf-8")
+    hash_file.write_text(hash_secret(secret), encoding="utf-8")
+
+    print("Secret sharing configured successfully.")
 
 if __name__ == "__main__":
-    setup_secret()
+    try:
+        setup_secret()
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error

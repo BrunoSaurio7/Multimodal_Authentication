@@ -1,13 +1,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import database
-
 from password import (
     hash_password,
     verify_password,
     change_password
 )
-
 
 def main():
     with TemporaryDirectory() as folder:
@@ -68,7 +66,6 @@ def main():
 
         print("Database reset:",
               database.get_user(username) is None)
-
 
 if __name__ == "__main__":
     main()

@@ -2,7 +2,6 @@ from pathlib import Path
 from io import BytesIO
 import hashlib
 import numpy as np
-
 from preprocessing import load_face, load_samples
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -11,7 +10,6 @@ MODEL_DIR = BASE_DIR / "models"
 
 GRID_SIZE = 4
 ENROLMENT_SAMPLES = 5
-
 
 def calculate_lbp(image):
     center = image[1:-1, 1:-1]
@@ -35,7 +33,6 @@ def calculate_lbp(image):
 
     return lbp
 
-
 def lbp_histogram(lbp, grid_size=4):
     features = []
 
@@ -57,7 +54,6 @@ def lbp_histogram(lbp, grid_size=4):
 
     return np.concatenate(features) / (grid_size ** 2)
 
-
 def project_face(image, model):
     if not np.all(np.isfinite(image)) or image.std() == 0:
         raise ValueError("Invalid face image")
@@ -68,12 +64,10 @@ def project_face(image, model):
         lbp, int(model["grid_size"])
     )
 
-
 def extract_features(filename, model):
     image = load_face(filename)
 
     return project_face(image, model)
-
 
 def create_templates(features, labels):
     identities = np.unique(labels)
@@ -85,10 +79,8 @@ def create_templates(features, labels):
 
     return identities, np.array(templates)
 
-
 def calculate_distance(features, template):
     return np.sum(np.abs(features - template))
-
 
 def calculate_scores(features, labels, identities, templates):
     genuine = []
@@ -106,7 +98,6 @@ def calculate_scores(features, labels, identities, templates):
                 impostor.append(distance)
 
     return np.array(genuine), np.array(impostor)
-
 
 def select_threshold(genuine, impostor):
     thresholds = np.unique(
@@ -127,7 +118,6 @@ def select_threshold(genuine, impostor):
             best_threshold = threshold
 
     return best_threshold
-
 
 def prepare_model():
     X_enrol, y_enrol = load_samples("enrolment")
@@ -185,7 +175,6 @@ def prepare_model():
     print("Balanced accuracy:", 1 - (far + frr) / 2)
     print("Face model saved successfully.")
 
-
 def load_model():
     raw = (MODEL_DIR / "face_model.npz").read_bytes()
 
@@ -195,7 +184,6 @@ def load_model():
     model["model_id"] = hashlib.sha256(raw).hexdigest()
 
     return model
-
 
 def enrol_face(filenames, model):
     if len(filenames) != ENROLMENT_SAMPLES:
@@ -220,7 +208,6 @@ def enrol_face(filenames, model):
 
     return np.mean(features, axis=0)
 
-
 def verify_face(filename, template, model):
     features = extract_features(filename, model)
     template = np.asarray(template, dtype=float)
@@ -235,7 +222,6 @@ def verify_face(filename, template, model):
     threshold = float(model["threshold"])
 
     return bool(distance <= threshold), float(distance)
-
 
 if __name__ == "__main__":
     prepare_model()

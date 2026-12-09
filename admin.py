@@ -1,24 +1,20 @@
 from pathlib import Path
 from getpass import getpass
-
 from password import (
     hash_password,
     verify_password,
     is_strong_password
 )
-
 from database import (
     init_db,
     get_user,
     update_password,
     delete_all_users
 )
-
 from authentication import log_event
 
 ADMIN_USERNAME = "admin"
 ADMIN_FILE = Path(__file__).resolve().parent / "data" / "admin_hash.txt"
-
 
 def setup_admin():
     password = getpass("Create administrator password: ")
@@ -39,7 +35,6 @@ def setup_admin():
     )
 
     print("Administrator configured.")
-
 
 def main():
     init_db()
@@ -106,7 +101,6 @@ def main():
 
     else:
         print("Invalid option.")
-
 
 if __name__ == "__main__":
     main()

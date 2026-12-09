@@ -1,6 +1,5 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
-
 from secret_sharing import (
     PRIME,
     split_secret,
@@ -8,7 +7,6 @@ from secret_sharing import (
     setup_secret,
     verify_shared_secret
 )
-
 
 def main():
     secret = 123456789
@@ -74,7 +72,6 @@ def main():
         print("Missing share rejection: PASS")
 
     print("\nAll secret sharing tests passed.")
-
 
 if __name__ == "__main__":
     main()
