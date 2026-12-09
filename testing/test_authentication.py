@@ -22,7 +22,7 @@ def main():
 
         assert result == expected
 
-    print("All fusion tests passed.")
+    print("All fusion tests passed")
 
     print("\nFace Detection Testing:")
 
@@ -39,7 +39,7 @@ def main():
 
     except ValueError as error:
         assert str(error) == "No face detected"
-        print("No face detection test passed.")
+        print("No face detection test passed")
 
     else:
         raise AssertionError("Invalid image accepted")

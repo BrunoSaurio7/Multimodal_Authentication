@@ -76,7 +76,7 @@ def login():
         if password_valid:
             if user["model_id"] != model["model_id"]:
                 log_event(username, "LOGIN", False)
-                flash("Biometric enrolment must be updated.")
+                flash("Biometric enrolment must be updated")
                 return redirect(url_for("login"))
 
             session["pending_user"] = username
@@ -85,7 +85,7 @@ def login():
             return redirect(url_for("verification"))
 
         log_event(username, "LOGIN", False)
-        flash("Incorrect username or password.")
+        flash("Incorrect username or password")
     else:
         session.pop("pending_user", None)
         session.pop("pending_time", None)
@@ -101,17 +101,17 @@ def register():
         photos = request.files.getlist("faces")
 
         if not re.fullmatch(r"[A-Za-z0-9_]{3,32}", username):
-            flash("Invalid username.")
+            flash("Invalid username")
         elif username in model["identities"]:
-            flash("This username is reserved.")
+            flash("This username is reserved")
         elif get_user(username) is not None:
-            flash("Username already exists.")
+            flash("Username already exists")
         elif len(password) > 128 or not is_strong_password(password):
-            flash("Password does not meet the security policy.")
+            flash("Password does not meet the security policy")
         elif password != confirmation:
-            flash("Passwords do not match.")
+            flash("Passwords do not match")
         elif len(photos) != ENROLMENT_SAMPLES:
-            flash(f"Please upload exactly {ENROLMENT_SAMPLES} face images.")
+            flash(f"Please upload exactly {ENROLMENT_SAMPLES} face images")
         else:
             try:
                 images = [image_stream(photo) for photo in photos]
@@ -121,10 +121,10 @@ def register():
                 )
                 if registered:
                     log_event(username, "REGISTRATION", True)
-                    flash("Account registered successfully.")
+                    flash("Account registered successfully")
                     return redirect(url_for("login"))
 
-                flash("Username already exists.")
+                flash("Username already exists")
             except ValueError as error:
                 flash(str(error))
 
@@ -139,7 +139,7 @@ def verification():
 
     if not username or time.time() - started > FACE_TIMEOUT:
         session.clear()
-        flash("Please sign in again.")
+        flash("Please sign in again")
         return redirect(url_for("login"))
 
     user = get_user(username)
@@ -169,7 +169,7 @@ def verification():
             if not accepted:
                 session.clear()
                 log_event(username, "LOGIN", False)
-                flash("Secret reconstruction failed. Access denied.")
+                flash("Access denied because secret reconstruction failed")
                 return redirect(url_for("login"))
 
         session.clear()
@@ -180,7 +180,7 @@ def verification():
             session["credential_token"] = credential_token(user)
             return redirect(url_for("dashboard"))
 
-        flash("Face verification failed. Access denied.")
+        flash("Access denied because face verification failed")
         return redirect(url_for("login"))
 
     return render_template("verification.html")
@@ -214,19 +214,19 @@ def change_password_page():
         confirmation = request.form.get("confirmation", "")
 
         if new_password != confirmation:
-            flash("Passwords do not match.")
+            flash("Passwords do not match")
         else:
             new_hash = change_password(old_password, new_password, user["password_hash"])
             if new_hash is None:
-                flash("Incorrect password or weak new password.")
+                flash("Incorrect password or weak new password")
                 log_event(username, "PASSWORD_CHANGE", False)
             elif update_password(username, new_hash):
                 log_event(username, "PASSWORD_CHANGE", True)
                 session.clear()
-                flash("Password changed successfully.")
+                flash("Password changed successfully")
                 return redirect(url_for("login"))
             else:
-                flash("Password change failed.")
+                flash("Password change failed")
                 log_event(username, "PASSWORD_CHANGE", False)
 
     return render_template("change_password.html")
@@ -243,7 +243,7 @@ def logout():
 @app.errorhandler(413)
 def file_too_large(error):
     session.clear()
-    flash("The server could not accept this upload.")
+    flash("The server could not accept this upload")
     return redirect(url_for("login"))
 
 if __name__ == "__main__":

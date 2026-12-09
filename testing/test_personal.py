@@ -10,7 +10,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[2]
 def photo_files(prompt):
     value = input(f"{prompt}: ").strip().strip('"')
     if not value:
-        raise ValueError("Enter a photo directory.")
+        raise ValueError("Enter a photo directory")
 
     folder = Path(value)
     if not folder.is_dir():
@@ -47,13 +47,13 @@ def main():
 
     user = get_user(username)
     if user is None:
-        raise SystemExit("User not found.")
+        raise SystemExit("User not found")
     if user["model_id"] != model["model_id"]:
         raise SystemExit("Account needs to be enrolled with the current model")
 
     template = np.asarray(user["face_template"], dtype=float)
     if template.shape != (int(model["feature_size"]),) or not np.all(np.isfinite(template)):
-        raise SystemExit("Invalid face template.")
+        raise SystemExit("Invalid face template")
 
     try:
         genuine_files = photo_files("Your reserved genuine photos directory")

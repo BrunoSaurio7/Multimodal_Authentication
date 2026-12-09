@@ -156,12 +156,12 @@ def prepare_dataset():
             for number in range(1, N_DEMO_USERS + 1):
                 sample_files(split, f"user{number:02d}")
 
-        print("Dataset already prepared.")
+        print("Dataset already prepared")
         return
 
     from sklearn.datasets import fetch_lfw_people
 
-    print("Loading LFW dataset...")
+    print("Loading LFW dataset")
     dataset = fetch_lfw_people(
         data_home=str(DATA_DIR),
         min_faces_per_person=sum(SPLIT_COUNTS.values()),

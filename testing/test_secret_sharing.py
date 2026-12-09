@@ -71,7 +71,7 @@ def main():
 
         print("Missing share rejection: PASS")
 
-    print("\nAll secret sharing tests passed.")
+    print("\nAll secret sharing tests passed")
 
 if __name__ == "__main__":
     main()
