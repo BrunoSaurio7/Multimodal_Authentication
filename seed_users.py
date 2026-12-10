@@ -1,11 +1,9 @@
 from pathlib import Path
-
 from database import init_db, register_user, get_user
 from password import hash_password
 from biometrics import load_model
 
 BASE_DIR = Path(__file__).resolve().parent
-
 
 def main():
     init_db()
@@ -53,8 +51,7 @@ def main():
         "\n".join(lines), encoding="utf-8"
     )
 
-    print("\nDemo users prepared successfully.")
-
+    print("\nDemo users prepared successfully")
 
 if __name__ == "__main__":
     main()

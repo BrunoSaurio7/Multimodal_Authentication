@@ -8,6 +8,7 @@ __pycache__/
 # Datasets and biometric data
 data/
 models/
+results/
 
 # Authentication logs
 logs/

@@ -1,9 +1,7 @@
 from io import BytesIO
 from PIL import Image
-
 from authentication import authenticate_multimodal
 from preprocessing import detect_face
-
 
 def main():
     cases = [
@@ -24,7 +22,7 @@ def main():
 
         assert result == expected
 
-    print("All fusion tests passed.")
+    print("All fusion tests passed")
 
     print("\nFace Detection Testing:")
 
@@ -41,11 +39,10 @@ def main():
 
     except ValueError as error:
         assert str(error) == "No face detected"
-        print("No face detection test passed.")
+        print("No face detection test passed")
 
     else:
         raise AssertionError("Invalid image accepted")
-
 
 if __name__ == "__main__":
     main()

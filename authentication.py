@@ -20,7 +20,6 @@ handler.setFormatter(logging.Formatter(
 if not logger.handlers:
     logger.addHandler(handler)
 
-
 def log_event(username, event, success):
     result = "SUCCESS" if success else "FAILED"
 
@@ -28,7 +27,6 @@ def log_event(username, event, success):
         "%r | %s | %s",
         username[:32], event, result
     )
-
 
 def authenticate_multimodal(password_valid, face_valid):
     return password_valid and face_valid

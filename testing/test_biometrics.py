@@ -1,12 +1,10 @@
 import numpy as np
-
 from biometrics import (
     DATA_DIR,
     load_model,
     enrol_face,
     verify_face
 )
-
 
 def main():
     model = load_model()
@@ -71,7 +69,6 @@ def main():
 
     except (OSError, ValueError) as error:
         print(error)
-
 
 if __name__ == "__main__":
     main()
